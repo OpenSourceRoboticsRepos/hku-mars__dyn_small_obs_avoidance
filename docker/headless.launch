@@ -1,0 +1,9 @@
+<launch>
+  <!-- path_planning/launch/demo.launch without rviz and without the Livox hardware driver:
+       FAST_LIO (mapping_avia.launch) + path_planning_node; feed it a Livox Avia bag
+       (/livox/lidar CustomMsg + /livox/imu) and an odometry source on /mavros/odometry/out -->
+  <include file="$(find fast_lio)/launch/mapping_avia.launch">
+    <arg name="rviz" value="false"/>
+  </include>
+  <include file="$(find path_planning)/../docker/planner.launch"/>
+</launch>
